@@ -1,0 +1,402 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans min-h-screen overflow-x-hidden;
+    background-attachment: fixed;
+  }
+  
+  body.dark {
+    @apply bg-gradient-to-br from-black via-slate-950 to-black;
+  }
+  
+  body.light {
+    @apply bg-gradient-to-br from-violet-900 via-purple-900 to-indigo-900;
+  }
+  
+  * {
+    scrollbar-width: thin;
+  }
+  
+  body.dark * {
+    scrollbar-color: rgba(139, 92, 246, 0.5) rgba(15, 23, 42, 0.5);
+  }
+  
+  body.light * {
+    scrollbar-color: rgba(167, 139, 250, 0.5) rgba(109, 40, 217, 0.5);
+  }
+  
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  body.dark *::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 10px;
+  }
+  
+  body.light *::-webkit-scrollbar-track {
+    background: rgba(219, 234, 254, 0.5);
+    border-radius: 10px;
+  }
+  
+  body.dark *::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.5);
+    border-radius: 10px;
+  }
+  
+  body.light *::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.5);
+    border-radius: 10px;
+  }
+  
+  body.dark *::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.8);
+  }
+  
+  body.light *::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 130, 246, 0.8);
+  }
+}
+
+@layer components {
+  .gradient-text {
+    animation: gradient-shift 3s ease infinite;
+  }
+  
+  body.dark .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400;
+  }
+  
+  body.light .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-violet-200 via-purple-200 to-fuchsia-200;
+  }
+
+  .glass-card {
+    animation: fade-in 0.5s ease-out;
+  }
+  
+  body.dark .glass-card {
+    @apply bg-slate-900/70 backdrop-blur-lg border border-slate-700/50 shadow-2xl rounded-2xl p-8;
+  }
+  
+  body.light .glass-card {
+    @apply bg-purple-800/40 backdrop-blur-lg border border-purple-500/50 shadow-2xl shadow-purple-900/30 rounded-2xl p-8;
+  }
+
+  .glass-card-component {
+    animation: fade-in 0.5s ease-out;
+  }
+  
+  body.dark .glass-card-component {
+    @apply bg-slate-900/70 backdrop-blur-lg border border-slate-700/50 shadow-2xl rounded-2xl p-8;
+  }
+  
+  body.light .glass-card-component {
+    @apply bg-purple-800/40 backdrop-blur-lg border border-purple-500/50 shadow-2xl shadow-purple-900/30 rounded-2xl p-8;
+  }
+
+  .glass-btn {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  body.dark .glass-btn {
+    @apply bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700/50 text-slate-300 hover:text-white transition-all duration-300;
+  }
+  
+  body.light .glass-btn {
+    @apply bg-purple-700/50 hover:bg-purple-600/50 border border-purple-500/50 text-white hover:text-purple-50 transition-all duration-300;
+  }
+  
+  .glass-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+  
+  body.dark .glass-btn::before {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  body.light .glass-btn::before {
+    background: rgba(167, 139, 250, 0.1);
+  }
+  
+  .glass-btn:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  .gradient-btn {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  body.dark .gradient-btn {
+    @apply bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 hover:from-blue-500 hover:via-purple-500 hover:to-pink-500 text-white font-semibold shadow-lg shadow-purple-500/20 transition-all duration-300 transform hover:scale-105;
+  }
+  
+  body.light .gradient-btn {
+    @apply bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 hover:from-violet-500 hover:via-purple-500 hover:to-fuchsia-500 text-white font-semibold shadow-lg shadow-purple-900/50 transition-all duration-300 transform hover:scale-105;
+  }
+  
+  .gradient-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: rotate(45deg);
+    animation: shine 3s infinite;
+  }
+
+  .input-glass {
+    @apply transition-all duration-300;
+  }
+  
+  body.dark .input-glass {
+    @apply bg-slate-900/50 border border-slate-700/50 text-white placeholder-slate-500 focus:ring-2 focus:ring-purple-500 focus:border-transparent;
+  }
+  
+  body.light .input-glass {
+    @apply bg-purple-800/40 border border-purple-500/50 text-white placeholder-purple-200 focus:ring-2 focus:ring-purple-400 focus:border-transparent shadow-sm;
+  }
+  
+  .floating-emoji {
+    animation: float-up 4s ease-in-out infinite;
+  }
+  
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  .slide-in-left {
+    animation: slide-in-left 0.5s ease-out;
+  }
+  
+  .slide-in-right {
+    animation: slide-in-right 0.5s ease-out;
+  }
+  
+  .slide-in-up {
+    animation: slide-in-up 0.5s ease-out;
+  }
+  
+  .bounce-in {
+    animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  
+  .rotate-in {
+    animation: rotate-in 0.6s ease-out;
+  }
+  
+  .scale-in {
+    animation: scale-in 0.4s ease-out;
+  }
+  
+  /* Text colors for light mode */
+  body.light .text-slate-300 {
+    @apply text-purple-100;
+  }
+  
+  body.light .text-slate-400 {
+    @apply text-purple-200;
+  }
+  
+  body.light .text-yellow-400 {
+    @apply text-yellow-300;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out;
+  }
+  
+  .animate-fade-in-delay {
+    animation: fade-in 0.6s ease-out 0.2s both;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes rotate-in {
+  from {
+    opacity: 0;
+    transform: rotate(-180deg) scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.8);
+  }
+}
+
+@keyframes shine {
+  0% {
+    left: -50%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Particle background effect */
+.particle-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 70%);
+  animation: particle-float 20s infinite ease-in-out;
+}
+
+@keyframes particle-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translate(100px, -100px) scale(1.2);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-50px, -200px) scale(0.8);
+    opacity: 0.3;
+  }
+  75% {
+    transform: translate(-150px, -100px) scale(1.1);
+    opacity: 0.4;
+  }
+}

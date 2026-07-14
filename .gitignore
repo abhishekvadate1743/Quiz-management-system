@@ -1,0 +1,81 @@
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+milestone_1/venv/
+**/venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+quizzer.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporary files
+*.tmp
+*.bak
+tempCodeRunnerFile.py
+**/tempCodeRunnerFile.py
+
+# Node.js / Frontend
+node_modules/
+**/node_modules/
+frontend/node_modules/
+frontend/.vite/
+frontend/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+package-lock.json
+
+# Firebase service account key
+firebase-service-account.json
+
+# Environment variables
+.env
+
+# Python (if using Flask)
+venv/
+__pycache__/
+*.pyc
+
+# Node (if using Node.js)
+node_modules/
